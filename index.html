@@ -111,13 +111,18 @@ button {
 
     <div id="formSection">
         <div class="college-name">Meenakshi Sundararajan Engineering College</div>
-        <div class="subtitle">FOR STUDENTS BY STUDENT</div>
+        <div class="subtitle">Learning Management System (LMS) Support</div>
 
         <h2>LMS Registration Issue Form</h2>
 
         <form id="lmsForm" action="https://formspree.io/f/xjgegppv" method="POST">
+
             <label>Student Name</label>
             <input type="text" name="student_name" required>
+
+            <!-- ✅ REGISTER NUMBER FIELD ADDED -->
+            <label>Register Number</label>
+            <input type="text" name="register_number" required>
 
             <label>Department</label>
             <select name="department" required>
@@ -182,4 +187,3 @@ document.getElementById("lmsForm").addEventListener("submit", function(e) {
 
 </body>
 </html>
-
