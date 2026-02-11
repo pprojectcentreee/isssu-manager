@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LMS Registration Issue</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.08) 2px, transparent 2px, transparent 60px),
+        repeating-linear-gradient(60deg, rgba(0,255,255,0.12), rgba(0,255,255,0.12) 2px, transparent 2px, transparent 80px);
+    animation: moveLines 12s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moveLines {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 600px 600px, -600px 600px; }
+}
+
+.form-container {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    width: 440px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.college-name {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0b3d91;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #203a43;
+    margin-bottom: 22px;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 18px;
+}
+
+textarea { resize: none; }
+
+.hidden { display: none; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0b3d91, #00bcd4);
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* SUCCESS VIEW */
+.success-view {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-view h2 {
+    color: #2e7d32;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div id="formSection">
+        <div class="college-name">Meenakshi Sundararajan Engineering College</div>
+        <div class="subtitle">Learning Management System (LMS) Support</div>
+
+        <h2>LMS Registration Issue Form</h2>
+
+        <form id="lmsForm" action="https://formspree.io/f/xjgegppv" method="POST">
+            <label>Student Name</label>
+            <input type="text" name="student_name" required>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option>EEE</option>
+                <option>CSE</option>
+                <option>AIDS</option>
+                <option>MECH</option>
+                <option>CIVIL</option>
+                <option>ECE</option>
+            </select>
+
+            <label>Issue Type</label>
+            <select id="issue" name="issue_type" onchange="handleIssueChange()" required>
+                <option value="">Select Issue</option>
+                <option>Registered but didn’t get name in list</option>
+                <option>Forgot password for student mail ID</option>
+                <option>Gave personal email instead of student mail ID</option>
+                <option>Other reasons</option>
+            </select>
+
+            <div id="personalEmailField" class="hidden">
+                <label>Personal Email ID used for LMS Registration</label>
+                <input type="email" name="personal_email_used">
+            </div>
+
+            <label>Remarks / Other Reasons</label>
+            <textarea name="remarks" rows="3"></textarea>
+
+            <button type="submit">Submit Issue</button>
+        </form>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="successSection" class="success-view">
+        <h2>✅ Form Submitted Successfully</h2>
+        <p>Thank you. Your issue has been received.</p>
+    </div>
+
+</div>
+
+<script>
+function handleIssueChange() {
+    const issue = document.getElementById("issue").value;
+    const emailField = document.getElementById("personalEmailField");
+    emailField.classList.toggle("hidden", issue !== "Gave personal email instead of student mail ID");
+}
+
+document.getElementById("lmsForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch(this.action, {
+        method: this.method,
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+    }).then(() => {
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("successSection").style.display = "block";
+    });
+});
+</script>
+
+</body>
+</html>
